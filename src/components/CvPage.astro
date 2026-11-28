@@ -8,7 +8,7 @@ interface Props {
 
 const { cvContent, labels } = Astro.props;
 
-const skillOrder = ['frontend', 'backend', 'cloud', 'tools'] as const;
+const skillOrder = ['frontend', 'backend', 'databases', 'cloud', 'tools'] as const;
 
 const educationStatusDone = (status: string) =>
   status === 'Completado' || status === 'Completed';
@@ -41,7 +41,7 @@ const educationStatusDone = (status: string) =>
       <div class="mt-6">
         <a
           href="/CV.pdf"
-          download="CV_Matias_Gomez.pdf"
+          download="Matias-Kalil-Gomez-FullStack.pdf"
           class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-cyan text-background rounded-lg hover:bg-accent-cyan/80 transition-colors font-medium text-sm"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -117,6 +117,41 @@ const educationStatusDone = (status: string) =>
     <section class="mb-8">
       <h2 class="text-2xl font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
         <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">04</span>
+        {labels.featuredProjects}
+      </h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {cvContent.projects.map((project) => (
+          <div class="bg-surface-2/50 border border-border rounded-xl p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-lg font-bold text-text-primary">
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-accent-cyan transition-colors"
+                  >
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <div class="flex flex-wrap gap-2 text-xs text-accent-cyan">
+                {project.year && <span>{project.year}</span>}
+                <span class="px-2 py-1 bg-accent/20 text-accent rounded-full">{project.type}</span>
+              </div>
+            </div>
+            <p class="mt-1 text-sm text-text-secondary leading-relaxed">{project.description}</p>
+            <p class="mt-3 text-xs text-text-secondary">{project.stack}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
+        <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">05</span>
         {labels.education}
       </h2>
       <div class="space-y-4">
@@ -125,7 +160,7 @@ const educationStatusDone = (status: string) =>
             <div class="min-w-0 flex-1">
               <h3 class="text-lg font-bold text-text-primary leading-snug">{edu.degree}</h3>
               <p class="mt-1 text-sm leading-snug text-text-secondary sm:text-base">
-                {edu.institution} • {edu.location}
+                {edu.institution}
               </p>
             </div>
             <div class="flex shrink-0 flex-col gap-2 sm:items-end sm:text-right">
@@ -148,7 +183,7 @@ const educationStatusDone = (status: string) =>
 
     <section class="mb-8">
       <h2 class="text-2xl font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
-        <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">05</span>
+        <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">06</span>
         {labels.aptitudes}
       </h2>
       <div class="grid md:grid-cols-2 gap-3">
@@ -163,7 +198,7 @@ const educationStatusDone = (status: string) =>
 
     <section class="mb-8">
       <h2 class="text-2xl font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
-        <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">06</span>
+        <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">07</span>
         {labels.contact}
       </h2>
       <div class="bg-surface-2/50 border border-border rounded-xl p-6 space-y-5">
@@ -216,39 +251,5 @@ const educationStatusDone = (status: string) =>
       </div>
     </section>
 
-    {(cvContent.personal.birth || cvContent.personal.dni || cvContent.personal.nationality || cvContent.personal.status) && (
-      <section class="mb-8">
-        <h2 class="text-2xl font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
-          <span class="w-8 h-8 bg-accent-cyan/20 text-accent-cyan rounded-lg flex items-center justify-center text-sm">07</span>
-          {labels.personalData}
-        </h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {cvContent.personal.birth && (
-            <div class="bg-surface-2/50 border border-border rounded-xl p-4 text-center">
-              <p class="text-xs text-text-secondary mb-1">{labels.birthDate}</p>
-              <p class="text-text-primary font-medium">{cvContent.personal.birth}</p>
-            </div>
-          )}
-          {cvContent.personal.dni && (
-            <div class="bg-surface-2/50 border border-border rounded-xl p-4 text-center">
-              <p class="text-xs text-text-secondary mb-1">{labels.idDoc}</p>
-              <p class="text-text-primary font-medium">{cvContent.personal.dni}</p>
-            </div>
-          )}
-          {cvContent.personal.nationality && (
-            <div class="bg-surface-2/50 border border-border rounded-xl p-4 text-center">
-              <p class="text-xs text-text-secondary mb-1">{labels.nationality}</p>
-              <p class="text-text-primary font-medium">{cvContent.personal.nationality}</p>
-            </div>
-          )}
-          {cvContent.personal.status && (
-            <div class="bg-surface-2/50 border border-border rounded-xl p-4 text-center">
-              <p class="text-xs text-text-secondary mb-1">{labels.maritalStatus}</p>
-              <p class="text-text-primary font-medium">{cvContent.personal.status}</p>
-            </div>
-          )}
-        </div>
-      </section>
-    )}
   </div>
 </main>

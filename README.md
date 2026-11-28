@@ -28,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-La página **`/cv`** es el currículum en la web (email, portfolio, etc.). La ruta antigua **`/CV.pdf`** redirige a **`/cv`**.
+La página **`/cv`** es el currículum en la web (email, portfolio, etc.). El botón de descarga sirve el PDF desde **`/CV.pdf`**.
 
 ---
 
