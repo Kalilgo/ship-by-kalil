@@ -33,7 +33,10 @@
   },
   "skillsSection": {
     "title": "Skills & ",
-    "titleHighlight": "Tecnologías"
+    "titleHighlight": "Tecnologías",
+    "subtitle": "Tecnologías que uso para diseñar, construir y desplegar productos web.",
+    "categoryLabel": "Categoría",
+    "note": "Stack enfocado en producto real: performance, mantenibilidad y buena experiencia de usuario."
   },
   "about": {
     "title": "Sobre <span>mí</span>",

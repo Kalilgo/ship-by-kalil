@@ -1,134 +1,136 @@
-import { useState, useRef, useEffect } from 'react';
-import { AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { motion } from 'framer-motion';
 import { skills } from '../data/skills';
 import { staggerDelay } from '../lib/motion';
 import esI18n from '../i18n/es.json';
 import enI18n from '../i18n/en.json';
-
-interface SkillBarProps {
-  name: string;
-  level: number;
-  index: number;
-  isTabVisible: boolean;
-  reducedMotion: boolean | null;
-}
-
-function SkillBar({ name, level, index, isTabVisible, reducedMotion }: SkillBarProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isInView, setIsInView] = useState(false);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsInView(true);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="space-y-2" ref={ref}>
-      <div className="flex justify-between text-sm">
-        <span className="text-text-primary">{name}</span>
-        <span className="text-text-secondary">{level}%</span>
-      </div>
-      <div className="h-2 bg-surface-2 rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={isInView && isTabVisible ? { width: `${level}%` } : { width: 0 }}
-          transition={{
-            duration: reducedMotion ? 0.2 : 0.8,
-            delay: staggerDelay(index, 0.1, reducedMotion),
-          }}
-          className="h-full bg-gradient-to-r from-accent to-accent-cyan rounded-full shadow-[0_0_12px_-4px_rgba(6,182,212,0.4)]"
-        />
-      </div>
-    </div>
-  );
-}
+import { TechTagIcon } from './ui/TechTagIcon';
 
 interface SkillsProps {
   locale?: 'es' | 'en';
 }
 
-export default function Skills({ locale = 'es' }: SkillsProps) {
-  const [activeTab, setActiveTab] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+const categoryStyle: Record<
+  string,
+  { icon: string; ring: string; chip: string; glow: string }
+> = {
+  frontend: {
+    icon: '⚡',
+    ring: 'border-accent-cyan/30 hover:border-accent-cyan/60',
+    chip: 'border-accent-cyan/20 bg-accent-cyan/10 text-accent-cyan',
+    glow: 'from-accent-cyan/12',
+  },
+  backend: {
+    icon: '🔧',
+    ring: 'border-accent/30 hover:border-accent/60',
+    chip: 'border-accent/20 bg-accent/10 text-accent',
+    glow: 'from-accent/12',
+  },
+  databases: {
+    icon: '🗄️',
+    ring: 'border-purple-500/30 hover:border-purple-500/60',
+    chip: 'border-purple-500/20 bg-purple-500/10 text-purple-400',
+    glow: 'from-purple-500/12',
+  },
+  cloud: {
+    icon: '☁️',
+    ring: 'border-emerald-500/30 hover:border-emerald-500/60',
+    chip: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
+    glow: 'from-emerald-500/12',
+  },
+  ai: {
+    icon: '🤖',
+    ring: 'border-amber-500/30 hover:border-amber-500/60',
+    chip: 'border-amber-500/20 bg-amber-500/10 text-amber-400',
+    glow: 'from-amber-500/12',
+  },
+};
 
+export default function Skills({ locale = 'es' }: SkillsProps) {
+  const prefersReducedMotion = useReducedMotion();
   const t = locale === 'en' ? enI18n : esI18n;
 
   return (
     <section id="skills" className="py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-12">
-          {t.skillsSection.title}
-          <span className="text-accent-cyan">{t.skillsSection.titleHighlight}</span>
-        </h2>
-
-        <div className="flex flex-wrap gap-2 mb-8">
-          {skills.map((category, index) => (
-            <button
-              type="button"
-              key={category.name}
-              onClick={() => setActiveTab(index)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                activeTab === index
-                  ? 'bg-accent text-white shadow-[0_0_28px_-10px_rgba(37,99,235,0.65)]'
-                  : 'bg-surface-2 text-text-secondary hover:text-text-primary border border-transparent hover:border-border'
-              }`}
-            >
-              {category.name}
-            </button>
-          ))}
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold font-heading text-text-primary mb-3">
+            {t.skillsSection.title}
+            <span className="text-accent-cyan">{t.skillsSection.titleHighlight}</span>
+          </h2>
+          <p className="text-text-secondary text-sm md:text-base">
+            {t.skillsSection.subtitle}
+          </p>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: prefersReducedMotion ? 6 : 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: prefersReducedMotion ? -6 : -20 }}
-            transition={{ duration: prefersReducedMotion ? 0.15 : 0.3 }}
-            className="grid sm:grid-cols-2 gap-6"
-          >
-            {skills[activeTab].skills.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{
-                  opacity: 0,
-                  y: prefersReducedMotion ? 8 : 20,
-                  scale: prefersReducedMotion ? 1 : 0.98,
-                }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          {skills.map((category, categoryIndex) => {
+            const style = categoryStyle[category.id] ?? categoryStyle.frontend;
+
+            return (
+              <motion.article
+                key={category.id}
+                initial={{ opacity: 0, y: prefersReducedMotion ? 6 : 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={
                   prefersReducedMotion
-                    ? { duration: 0.2 }
+                    ? { duration: 0.18 }
                     : {
-                        duration: 0.45,
-                        delay: staggerDelay(index, 0.07, prefersReducedMotion),
+                        duration: 0.4,
+                        delay: staggerDelay(categoryIndex, 0.06, prefersReducedMotion),
                         type: 'spring',
                         stiffness: 130,
+                        damping: 20,
                       }
                 }
-                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                className="glass-panel border border-border rounded-xl p-4 hover-lift"
+                className={`group relative overflow-hidden rounded-2xl border bg-surface-2/40 p-5 sm:p-6 transition-colors duration-300 ${style.ring} ${
+                  categoryIndex === 0 ? 'md:col-span-2 xl:col-span-2' : ''
+                }`}
               >
-                <SkillBar
-                  {...skill}
-                  index={index}
-                  isTabVisible={true}
-                  reducedMotion={prefersReducedMotion}
+                <div
+                  className={`pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${style.glow} via-transparent to-transparent`}
+                  aria-hidden="true"
                 />
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+
+                <header className="relative flex items-start gap-3 mb-4">
+                  <span
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background/70 text-xl"
+                    aria-hidden="true"
+                  >
+                    {style.icon}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-semibold font-heading text-text-primary leading-tight">
+                      {category.label[locale]}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm text-text-secondary leading-relaxed">
+                      {category.description[locale]}
+                    </p>
+                  </div>
+                </header>
+
+                <ul className="relative flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill.name}>
+                      <span
+                        title={skill.detail[locale]}
+                        className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors ${style.chip}`}
+                      >
+                        <TechTagIcon tag={skill.name} />
+                        {skill.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        <p className="mt-6 text-xs text-text-muted">
+          {t.skillsSection.note}
+        </p>
       </div>
     </section>
   );

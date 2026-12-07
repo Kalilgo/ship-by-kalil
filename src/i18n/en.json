@@ -31,16 +31,12 @@
     "codeStatus": "open to work",
     "codeTerminalReady": "ready"
   },
-  "skills": {
-    "Frontend": "Frontend",
-    "Backend": "Backend",
-    "Bases de Datos": "Databases",
-    "Cloud & DevOps": "Cloud & DevOps",
-    "Herramientas IA": "AI Tools"
-  },
   "skillsSection": {
     "title": "Skills & ",
-    "titleHighlight": "Technologies"
+    "titleHighlight": "Technologies",
+    "subtitle": "Technologies I use to design, build, and ship web products.",
+    "categoryLabel": "Category",
+    "note": "A product-focused stack: performance, maintainability, and great user experience."
   },
   "about": {
     "title": "About <span>me</span>",
