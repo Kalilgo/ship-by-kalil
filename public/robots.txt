@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalil.dev/sitemap-index.xml
+Sitemap: https://ship-by-kalil.vercel.app/sitemap-index.xml

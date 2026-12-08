@@ -6,6 +6,7 @@ import type { FloatingWhatsAppProps } from 'react-floating-whatsapp';
 
 import { getLocaleFromUrl } from '../i18n';
 import type { Locale } from '../i18n';
+import { WHATSAPP_DIGITS } from '../data/social';
 import { attachPortfolioWhatsAppOpener } from '../lib/openFloatingWhatsApp';
 
 import './WhatsAppButton.css';
@@ -14,13 +15,13 @@ const translations = {
   es: {
     message:
       '¡Hola! Soy Matías, desarrollador web. Si estás buscando sumar alguien a tu equipo o tenés un proyecto, escribime y lo charlamos 🚀',
-    status: 'Normalmente responde en 1 hora',
+    status: 'Normalmente respondo en menos de 24 horas',
     placeholder: 'Escribe tu mensaje...',
   },
   en: {
     message:
       "Hi! I'm Matías, web developer. If you're looking to add someone to your team or have a project, let's chat 🚀",
-    status: 'Usually responds within 1 hour',
+    status: 'I usually respond within 24 hours',
     placeholder: 'Write your message...',
   },
 };
@@ -76,7 +77,7 @@ export default function WhatsAppButton() {
 
   const widget = (
     <FloatingWidget
-      phoneNumber="+5401161375359"
+      phoneNumber={`+${WHATSAPP_DIGITS}`}
       accountName="Matías Kalil Gómez"
       chatMessage={t.message}
       statusMessage={t.status}
@@ -85,9 +86,6 @@ export default function WhatsAppButton() {
       chatboxHeight={380}
       allowEsc
       allowClickAway
-      notification
-      notificationDelay={15}
-      notificationSound
       style={{ zIndex: 10020 }}
       avatar="/images/matias-kalil-portrait.png"
     />

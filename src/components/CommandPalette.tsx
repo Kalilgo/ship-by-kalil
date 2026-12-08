@@ -1,7 +1,17 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ArrowRight, Globe, FileText, Github, Linkedin, Mail, Calendar } from 'lucide-react';
+import {
+  Search,
+  ArrowRight,
+  Globe,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  Calendar,
+} from 'lucide-react';
 import { projects } from '../data/projects';
+import { CAL_BOOKING_URL, PORTFOLIO_SOCIAL } from '../data/social';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -22,22 +32,84 @@ export default function CommandPalette({ locale }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const items: CommandItem[] = [
     ...(locale === 'es'
       ? [
-          { id: 'about', label: 'Sobre mí', category: 'nav' as const, keywords: ['sobre mi', 'about', 'bio'], action: () => scrollToSection('sobre-mi') },
-          { id: 'skills', label: 'Skills', category: 'nav' as const, keywords: ['habilidades', 'tecnologias', 'tech'], action: () => scrollToSection('skills') },
-          { id: 'projects', label: 'Proyectos', category: 'nav' as const, keywords: ['proyectos', 'trabajos', 'portfolio'], action: () => scrollToSection('proyectos') },
-          { id: 'experience', label: 'Experiencia', category: 'nav' as const, keywords: ['experiencia', 'trayectoria', 'cv'], action: () => scrollToSection('experiencia') },
-          { id: 'contact', label: 'Contacto', category: 'nav' as const, keywords: ['contacto', 'email', 'mensaje'], action: () => scrollToSection('contacto') },
+          {
+            id: 'about',
+            label: 'Sobre mí',
+            category: 'nav' as const,
+            keywords: ['sobre mi', 'about', 'bio'],
+            action: () => scrollToSection('sobre-mi'),
+          },
+          {
+            id: 'skills',
+            label: 'Skills',
+            category: 'nav' as const,
+            keywords: ['habilidades', 'tecnologias', 'tech'],
+            action: () => scrollToSection('skills'),
+          },
+          {
+            id: 'projects',
+            label: 'Proyectos',
+            category: 'nav' as const,
+            keywords: ['proyectos', 'trabajos', 'portfolio'],
+            action: () => scrollToSection('proyectos'),
+          },
+          {
+            id: 'experience',
+            label: 'Experiencia',
+            category: 'nav' as const,
+            keywords: ['experiencia', 'trayectoria', 'cv'],
+            action: () => scrollToSection('experiencia'),
+          },
+          {
+            id: 'contact',
+            label: 'Contacto',
+            category: 'nav' as const,
+            keywords: ['contacto', 'email', 'mensaje'],
+            action: () => scrollToSection('contacto'),
+          },
         ]
       : [
-          { id: 'about', label: 'About me', category: 'nav' as const, keywords: ['about', 'bio'], action: () => scrollToSection('sobre-mi') },
-          { id: 'skills', label: 'Skills', category: 'nav' as const, keywords: ['skills', 'technologies', 'tech'], action: () => scrollToSection('skills') },
-          { id: 'projects', label: 'Projects', category: 'nav' as const, keywords: ['projects', 'portfolio', 'work'], action: () => scrollToSection('proyectos') },
-          { id: 'experience', label: 'Experience', category: 'nav' as const, keywords: ['experience', 'career', 'cv'], action: () => scrollToSection('experiencia') },
-          { id: 'contact', label: 'Contact', category: 'nav' as const, keywords: ['contact', 'email', 'message'], action: () => scrollToSection('contacto') },
+          {
+            id: 'about',
+            label: 'About me',
+            category: 'nav' as const,
+            keywords: ['about', 'bio'],
+            action: () => scrollToSection('sobre-mi'),
+          },
+          {
+            id: 'skills',
+            label: 'Skills',
+            category: 'nav' as const,
+            keywords: ['skills', 'technologies', 'tech'],
+            action: () => scrollToSection('skills'),
+          },
+          {
+            id: 'projects',
+            label: 'Projects',
+            category: 'nav' as const,
+            keywords: ['projects', 'portfolio', 'work'],
+            action: () => scrollToSection('proyectos'),
+          },
+          {
+            id: 'experience',
+            label: 'Experience',
+            category: 'nav' as const,
+            keywords: ['experience', 'career', 'cv'],
+            action: () => scrollToSection('experiencia'),
+          },
+          {
+            id: 'contact',
+            label: 'Contact',
+            category: 'nav' as const,
+            keywords: ['contact', 'email', 'message'],
+            action: () => scrollToSection('contacto'),
+          },
         ]),
     ...projects.map((p) => ({
       id: `project-${p.id}`,
@@ -48,7 +120,9 @@ export default function CommandPalette({ locale }: Props) {
         const el = document.getElementById('proyectos');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
-          window.dispatchEvent(new CustomEvent('portfolio:focus-project', { detail: { id: p.id } }));
+          window.dispatchEvent(
+            new CustomEvent('portfolio:focus-project', { detail: { id: p.id } })
+          );
         }
       },
     })),
@@ -62,7 +136,11 @@ export default function CommandPalette({ locale }: Props) {
           .querySelector(`[data-set-locale="${locale === 'es' ? 'en' : 'es'}"]`)
           ?.getAttribute('href');
         if (altHref) {
-          try { sessionStorage.setItem('portfolio-locale-scroll-y', String(window.scrollY)); } catch { /* ignore */ }
+          try {
+            sessionStorage.setItem('portfolio-locale-scroll-y', String(window.scrollY));
+          } catch {
+            /* ignore */
+          }
           window.location.href = altHref;
         }
       },
@@ -72,35 +150,45 @@ export default function CommandPalette({ locale }: Props) {
       label: locale === 'es' ? 'Descargar CV' : 'Download CV',
       category: 'action' as const,
       keywords: ['cv', 'curriculum', 'resume', 'pdf', 'descargar', 'download'],
-      action: () => { window.location.href = locale === 'en' ? '/en/cv' : '/cv'; },
+      action: () => {
+        window.location.href = locale === 'en' ? '/en/cv' : '/cv';
+      },
     },
     {
       id: 'github',
       label: 'GitHub',
       category: 'action' as const,
       keywords: ['github', 'codigo', 'code', 'repo', 'repositorio', 'repository'],
-      action: () => { window.open('https://github.com/Kalilgo', '_blank', 'noopener'); },
+      action: () => {
+        window.open(PORTFOLIO_SOCIAL.github, '_blank', 'noopener,noreferrer');
+      },
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
       category: 'action' as const,
       keywords: ['linkedin', 'perfil', 'profile'],
-      action: () => { window.open('https://www.linkedin.com/in/matias-gomez-19a1912a5/', '_blank', 'noopener'); },
+      action: () => {
+        window.open(PORTFOLIO_SOCIAL.linkedin, '_blank', 'noopener,noreferrer');
+      },
     },
     {
       id: 'email',
       label: locale === 'es' ? 'Enviar email' : 'Send email',
       category: 'action' as const,
       keywords: ['email', 'mail', 'gmail', 'contacto', 'contact'],
-      action: () => { window.location.href = 'mailto:gomezukalil@gmail.com'; },
+      action: () => {
+        window.location.href = PORTFOLIO_SOCIAL.gmail;
+      },
     },
     {
       id: 'calendar',
       label: locale === 'es' ? 'Agendar reunión' : 'Schedule meeting',
       category: 'action' as const,
       keywords: ['calendly', 'calendar', 'reunion', 'meeting', 'schedule', 'agendar'],
-      action: () => { window.open('https://cal.com/matias-kalil-gomez', '_blank', 'noopener'); },
+      action: () => {
+        window.open(CAL_BOOKING_URL, '_blank', 'noopener,noreferrer');
+      },
     },
   ];
 
@@ -114,6 +202,7 @@ export default function CommandPalette({ locale }: Props) {
     setIsOpen(false);
     setQuery('');
     setSelectedIndex(0);
+    previousFocusRef.current?.focus();
   }, []);
 
   const filtered = query.trim()
@@ -123,9 +212,9 @@ export default function CommandPalette({ locale }: Props) {
       })
     : items;
 
-  if (filtered.length > 0 && selectedIndex >= filtered.length) {
-    setSelectedIndex(0);
-  }
+  useEffect(() => {
+    if (selectedIndex >= filtered.length) setSelectedIndex(0);
+  }, [filtered.length, selectedIndex]);
 
   const categories = [...new Set(filtered.map((i) => i.category))];
   const categoryLabels: Record<string, string> =
@@ -155,6 +244,7 @@ export default function CommandPalette({ locale }: Props) {
 
   useEffect(() => {
     if (isOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setQuery('');
       setSelectedIndex(0);
       setTimeout(() => inputRef.current?.focus(), 50);
@@ -166,6 +256,22 @@ export default function CommandPalette({ locale }: Props) {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closePalette();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+          'input, button:not([disabled])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
         return;
       }
       if (e.key === 'ArrowDown') {
@@ -187,7 +293,9 @@ export default function CommandPalette({ locale }: Props) {
 
   useEffect(() => {
     if (!listRef.current || !filtered[selectedIndex]) return;
-    const el = listRef.current.children[selectedIndex] as HTMLElement | undefined;
+    const el = listRef.current.querySelector<HTMLElement>(
+      `[data-command-index="${selectedIndex}"]`
+    );
     el?.scrollIntoView({ block: 'nearest' });
   }, [selectedIndex, filtered]);
 
@@ -213,6 +321,7 @@ export default function CommandPalette({ locale }: Props) {
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" aria-hidden="true" />
 
           <motion.div
+            ref={dialogRef}
             className="relative z-10 w-full max-w-lg mx-4 overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -227,6 +336,13 @@ export default function CommandPalette({ locale }: Props) {
               <input
                 ref={inputRef}
                 type="text"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="command-list"
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  filtered[selectedIndex] ? `command-${filtered[selectedIndex].id}` : undefined
+                }
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -244,6 +360,9 @@ export default function CommandPalette({ locale }: Props) {
 
             <div
               ref={listRef}
+              id="command-list"
+              role="listbox"
+              aria-label={locale === 'es' ? 'Resultados' : 'Results'}
               className="max-h-[min(60vh,400px)] overflow-y-auto overscroll-contain py-2"
             >
               {filtered.length === 0 && (
@@ -256,8 +375,8 @@ export default function CommandPalette({ locale }: Props) {
               )}
 
               {categories.map((cat) => (
-                <div key={cat}>
-                  <div className="flex items-center gap-2 px-4 py-1.5">
+                <div key={cat} role="presentation">
+                  <div role="presentation" className="flex items-center gap-2 px-4 py-1.5">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-text-muted">
                       {categoryLabels[cat]}
                     </span>
@@ -270,7 +389,11 @@ export default function CommandPalette({ locale }: Props) {
                       return (
                         <button
                           key={item.id}
+                          id={`command-${item.id}`}
                           type="button"
+                          role="option"
+                          aria-selected={globalIdx === selectedIndex}
+                          data-command-index={globalIdx}
                           className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors ${
                             globalIdx === selectedIndex
                               ? 'bg-accent-cyan/10 text-accent-cyan'
@@ -297,15 +420,21 @@ export default function CommandPalette({ locale }: Props) {
 
             <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2 text-[10px] text-text-muted">
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">&#8593;&#8595;</kbd>
+                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">
+                  &#8593;&#8595;
+                </kbd>
                 <span>{locale === 'es' ? 'Navegar' : 'Navigate'}</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">&#8629;</kbd>
+                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">
+                  &#8629;
+                </kbd>
                 <span>{locale === 'es' ? 'Seleccionar' : 'Select'}</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">esc</kbd>
+                <kbd className="rounded border border-border bg-surface-2 px-1 py-0.5 font-mono">
+                  esc
+                </kbd>
                 <span>{locale === 'es' ? 'Cerrar' : 'Close'}</span>
               </span>
             </div>

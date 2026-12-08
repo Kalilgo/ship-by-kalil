@@ -1,6 +1,6 @@
 # Portfolio - Matías Kalil Gómez
 
-Portfolio profesional de desarrollador web Full Stack. Construido con Astro, React y Tailwind CSS.
+Portfolio profesional de desarrollador web Full Stack. Construido con Astro 7, React y Tailwind CSS vía PostCSS. Requiere Node ≥22.23.4 (ver `.nvmrc`).
 
 ---
 
@@ -10,6 +10,9 @@ Portfolio profesional de desarrollador web Full Stack. Construido con Astro, Rea
 # Clonar el proyecto
 git clone https://github.com/Kalilgo/ship-by-kalil.git
 cd ship-by-kalil
+
+# Usar la versión de Node del proyecto
+nvm use
 
 # Instalar dependencias
 npm install
@@ -89,7 +92,9 @@ La página **`/cv`** es el currículum en la web (email, portfolio, etc.). El bo
 │   └── styles/
 │       └── global.css     # Estilos globales
 ├── .env.example           # Plantilla de variables
+├── .nvmrc                 # Versión de Node
 ├── astro.config.mjs       # Configuración de Astro
+├── postcss.config.mjs     # Tailwind + Autoprefixer
 ├── tailwind.config.mjs    # Configuración de Tailwind
 ├── tsconfig.json          # Configuración de TypeScript
 ├── eslint.config.mjs      # Configuración de ESLint
@@ -112,7 +117,7 @@ RESEND_API_KEY=re_xxxxxxxxxxxxx
 CONTACT_EMAIL=gomezukalil@gmail.com
 
 # URL canonical del sitio (para SEO y Open Graph)
-PUBLIC_SITE_URL=https://kalil.dev
+PUBLIC_SITE_URL=https://ship-by-kalil.vercel.app
 ```
 
 ### Obtener API Key de Resend
@@ -236,8 +241,11 @@ npm run build        # Build para producción
 npm run preview      # Preview del build
 
 # Calidad de código
-npm run lint         # ESLint + Prettier
+npm run lint         # ESLint
+npm run format       # Prettier --write
+npm run format:check # Prettier --check
 npm run typecheck    # TypeScript check
+npm run audit:prod   # Auditoría de dependencias de producción
 
 # Astro
 npm run astro        # CLI de Astro
@@ -267,8 +275,9 @@ npm run astro        # CLI de Astro
 - Rate limiting en API de contacto (3 req/min)
 - Sanitización de HTML en inputs
 - Validación de email en backend
-- Variables de entorno nunca committeadas
-- Headers de seguridad (CSP, X-Frame-Options, etc.)
+- Secrets leídos desde `process.env` en runtime (la clave expuesta en el historial requiere rotación)
+- Headers base en Vercel: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y HSTS
+- CSP en modo `report-only` con la configuración actual; enforce con hashes/nonces queda pendiente
 
 ### Recomendaciones
 

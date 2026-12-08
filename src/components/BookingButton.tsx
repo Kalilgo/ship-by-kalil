@@ -2,6 +2,8 @@
 
 import { Calendar, ArrowRight } from 'lucide-react';
 
+import { CAL_BOOKING_URL } from '../data/social';
+
 const translations = {
   es: {
     title: 'Agendar Reunión',
@@ -31,7 +33,6 @@ export default function BookingButton({
   size = 'sm',
 }: BookingButtonProps) {
   const t = translations[locale];
-  const CAL_URL = 'https://cal.com/matias-gomez-ugzqgi';
 
   const baseClasses = {
     navbar:
@@ -52,7 +53,7 @@ export default function BookingButton({
   if (variant === 'navbar') {
     return (
       <a
-        href={CAL_URL}
+        href={CAL_BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer nofollow"
         aria-label={t.title}
@@ -66,7 +67,7 @@ export default function BookingButton({
 
   return (
     <a
-      href={CAL_URL}
+      href={CAL_BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer nofollow"
       className={baseClasses[variant]}
@@ -85,12 +86,11 @@ export function BookingInline({
   className = '',
 }: BookingButtonProps & { className?: string }) {
   const t = translations[locale];
-  const CAL_URL = 'https://cal.com/matias-gomez-ugzqgi';
 
   return (
     <div className={className}>
       <a
-        href={CAL_URL}
+        href={CAL_BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer nofollow"
         className="group inline-flex items-center gap-3 px-6 py-3 bg-accent-cyan text-background rounded-xl hover:bg-accent-cyan/90 transition-all font-medium shadow-[0_0_0_1px_rgba(6,182,212,0.35),0_8px_24px_-8px_rgba(6,182,212,0.35)] hover:shadow-[0_0_0_1px_rgba(6,182,212,0.5),0_12px_32px_-10px_rgba(6,182,212,0.45)]"

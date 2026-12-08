@@ -5,8 +5,9 @@ import ScrollToTop from '../components/ScrollToTop';
 import WhatsAppButton from '../components/WhatsAppButton';
 import CommandPalette from '../components/CommandPalette';
 import Background3D from '../components/Background3D';
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import { LOCALE_SCROLL_RESTORE_KEY } from '../i18n';
+import { PORTFOLIO_SOCIAL } from '../data/social';
 
 interface Props {
   title?: string;
@@ -65,16 +66,13 @@ const hreflangEn = siteOrigin
       name: 'Matías Kalil Gómez',
       url: siteOrigin || canonicalUrl,
       jobTitle: locale === 'en' ? 'Full Stack Web Developer' : 'Desarrollador Web Full Stack',
-      sameAs: [
-        'https://github.com/Kalilgo',
-        'https://www.linkedin.com/in/matias-kalil-gomez/'
-      ],
+      sameAs: [PORTFOLIO_SOCIAL.github, PORTFOLIO_SOCIAL.linkedin],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Buenos Aires',
         addressCountry: 'AR'
       },
-      email: 'gomezukalil@gmail.com'
+      email: PORTFOLIO_SOCIAL.gmail.replace('mailto:', '')
     })} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,24 +82,23 @@ const hreflangEn = siteOrigin
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0A0A0F" />
-    <ViewTransitions>
-      <style is:global>
-        html[data-astro-transition]::view-transition-old(root) {
-          animation: 200ms ease-out both vt-fade-out;
-        }
-        html[data-astro-transition]::view-transition-new(root) {
-          animation: 250ms ease-in 50ms both vt-fade-in;
-        }
-        @keyframes vt-fade-out {
-          from { opacity: 1; }
-          to { opacity: 0; }
-        }
-        @keyframes vt-fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-      </style>
-    </ViewTransitions>
+    <ClientRouter />
+    <style is:global>
+      html[data-astro-transition]::view-transition-old(root) {
+        animation: 200ms ease-out both vt-fade-out;
+      }
+      html[data-astro-transition]::view-transition-new(root) {
+        animation: 250ms ease-in 50ms both vt-fade-in;
+      }
+      @keyframes vt-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+      @keyframes vt-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    </style>
   </head>
   <body class="bg-background text-text-primary font-body antialiased">
     <a href="#main-content" class="fixed -top-40 left-4 z-[9999] rounded-b-lg bg-accent-cyan px-4 py-2 text-sm font-semibold text-background shadow-lg transition-all focus:top-0 focus:outline-none">

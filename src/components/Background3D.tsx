@@ -43,12 +43,7 @@ function FloatingShapes() {
   return (
     <group ref={groupRef}>
       <TorusKnot args={[1.8, 0.45, 100, 12]} position={[0, 0, 0]}>
-        <meshPhysicalMaterial
-          color="#06B6D4"
-          wireframe
-          transparent
-          opacity={0.08}
-        />
+        <meshPhysicalMaterial color="#06B6D4" wireframe transparent opacity={0.08} />
       </TorusKnot>
 
       <Icosahedron args={[1.2, 0]} position={[3.2, -1.5, -2]}>
@@ -62,12 +57,7 @@ function FloatingShapes() {
       </Icosahedron>
 
       <Octahedron args={[0.8, 0]} position={[-2.8, -2, 1.5]}>
-        <meshPhysicalMaterial
-          color="#06B6D4"
-          wireframe
-          transparent
-          opacity={0.05}
-        />
+        <meshPhysicalMaterial color="#06B6D4" wireframe transparent opacity={0.05} />
       </Octahedron>
     </group>
   );

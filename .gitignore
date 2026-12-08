@@ -148,3 +148,12 @@ skills-lock.json
 # Personal notes
 PLAN_MEJORAS.md
 proyectos_destacados_completar.txt
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.orig
+*.rej
+.idea/
+.vscode/

@@ -1,15 +1,14 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 /** Production URL (Open Graph, canonical, sitemap). Override with PUBLIC_SITE_URL in .env */
-const site = process.env.PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://kalil.dev';
+const site = process.env.PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://ship-by-kalil.vercel.app';
 
 export default defineConfig({
   site,
-  integrations: [react(), tailwind(), sitemap()],
+  integrations: [react(), sitemap()],
   /** Menos trabajo en parse inicial + mejor cache entre páginas (chunks estables). */
   vite: {
     build: {

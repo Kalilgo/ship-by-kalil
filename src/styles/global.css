@@ -125,7 +125,12 @@
     height: 2px;
     width: 0%;
     z-index: 9999;
-    background: linear-gradient(90deg, var(--section-accent) 0%, #2563eb 55%, var(--section-accent) 100%);
+    background: linear-gradient(
+      90deg,
+      var(--section-accent) 0%,
+      #2563eb 55%,
+      var(--section-accent) 100%
+    );
     background-size: 200% auto;
     animation: gradient-shimmer 4s ease-in-out infinite;
     pointer-events: none;

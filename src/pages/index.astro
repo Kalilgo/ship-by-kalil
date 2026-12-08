@@ -13,7 +13,11 @@ import { getLocaleFromUrl } from '../i18n';
 const locale = getLocaleFromUrl(Astro.url.pathname);
 ---
 
-<Layout locale={locale}>
+<Layout
+  locale={locale}
+  title="Matías Kalil Gómez — Full Stack Developer | React, Astro, .NET y AWS"
+  description="Desarrollador Web Full Stack en Buenos Aires. Especializado en React, Astro, TypeScript, .NET Core y AWS para productos fintech e inmobiliarios. Disponible para roles full-time y freelance."
+>
   <Navbar locale={locale} />
   <main id="main-content" tabindex="-1" class="relative z-10 outline-none">
     <Hero locale={locale} />

@@ -2,22 +2,27 @@
   "name": "portfolio",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint . && prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
-    "@astrojs/react": "^4.2.0",
-    "@astrojs/tailwind": "^6.0.0",
-    "@astrojs/vercel": "^9.0.0",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/vercel": "^11.0.22",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
-    "astro": "^5.2.0",
+    "astro": "^7.4.13",
     "framer-motion": "^11.18.0",
     "html2canvas": "^1.4.1",
     "lucide-react": "^0.474.0",
@@ -30,7 +35,8 @@
     "three": "^0.184.0"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/sitemap": "^3.7.6",
+    "autoprefixer": "^10.4.21",
     "@eslint/js": "^9.17.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

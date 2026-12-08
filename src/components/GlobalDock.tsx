@@ -8,7 +8,7 @@ import esI18n from '../i18n/es.json';
 import enI18n from '../i18n/en.json';
 import { getLocaleFromUrl } from '../i18n';
 import type { Locale } from '../i18n';
-import { PORTFOLIO_SOCIAL } from '../data/social';
+import { CAL_BOOKING_URL, PORTFOLIO_SOCIAL } from '../data/social';
 import { openFloatingWhatsAppChat } from '../lib/openFloatingWhatsApp';
 import {
   DOCK_HERO_ACTIVATE_EVENT,
@@ -22,8 +22,6 @@ import {
 } from '../lib/portfolioDockBridge';
 
 import { Dock } from './ui/Dock';
-
-const CAL_BOOKING_URL = 'https://cal.com/matias-gomez-ugzqgi';
 
 export default function GlobalDock() {
   const prefersReducedMotion = useReducedMotion();

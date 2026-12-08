@@ -7,6 +7,8 @@ import { Check, Loader2, Mail, Linkedin, Github, Calendar } from 'lucide-react';
 
 import esI18n from '../i18n/es.json';
 import enI18n from '../i18n/en.json';
+import { CAL_BOOKING_URL, PORTFOLIO_SOCIAL } from '../data/social';
+import { siteFixture } from '../fixtures/site.fixture';
 
 interface FormData {
   name: string;
@@ -21,7 +23,7 @@ interface ContactProps {
 
 export default function Contact({ locale = 'es' }: ContactProps) {
   const t = (locale === 'en' ? enI18n : esI18n).contact;
-  const displayEmail = 'gomezukalil@gmail.com';
+  const displayEmail = PORTFOLIO_SOCIAL.gmail.replace('mailto:', '');
   const prefersReducedMotion = useReducedMotion();
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -82,14 +84,14 @@ export default function Contact({ locale = 'es' }: ContactProps) {
 
             <div className="space-y-4">
               <a
-                href={`mailto:${displayEmail}`}
+                href={PORTFOLIO_SOCIAL.gmail}
                 className="flex items-center gap-3 text-text-secondary hover:text-text-primary transition-colors"
               >
                 <Mail className="w-5 h-5" />
                 <span>{displayEmail}</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/matias-gomez-19a1912a5/"
+                href={PORTFOLIO_SOCIAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-text-secondary hover:text-text-primary transition-colors"
@@ -98,7 +100,7 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://github.com/Kalilgo"
+                href={PORTFOLIO_SOCIAL.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-text-secondary hover:text-text-primary transition-colors"
@@ -112,6 +114,7 @@ export default function Contact({ locale = 'es' }: ContactProps) {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
+            aria-busy={status === 'loading'}
             className="space-y-4 glass-panel border border-border rounded-xl p-5"
           >
             <div>
@@ -123,6 +126,8 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 type="text"
                 id="name"
                 required
+                autoComplete="name"
+                maxLength={siteFixture.contact.maxLengths.name}
                 aria-invalid={errors.name ? 'true' : 'false'}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 className="w-full px-4 py-3 bg-surface-2 border border-border rounded-lg text-text-primary focus:border-accent-cyan focus:outline-none focus:ring-2 focus:ring-accent-cyan/25 transition-colors"
@@ -150,6 +155,8 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 type="email"
                 id="email"
                 required
+                autoComplete="email"
+                maxLength={siteFixture.contact.maxLengths.email}
                 aria-invalid={errors.email ? 'true' : 'false'}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 className="w-full px-4 py-3 bg-surface-2 border border-border rounded-lg text-text-primary focus:border-accent-cyan focus:outline-none focus:ring-2 focus:ring-accent-cyan/25 transition-colors"
@@ -171,6 +178,7 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 type="text"
                 id="subject"
                 required
+                maxLength={siteFixture.contact.maxLengths.subject}
                 aria-invalid={errors.subject ? 'true' : 'false'}
                 aria-describedby={errors.subject ? 'subject-error' : undefined}
                 className="w-full px-4 py-3 bg-surface-2 border border-border rounded-lg text-text-primary focus:border-accent-cyan focus:outline-none focus:ring-2 focus:ring-accent-cyan/25 transition-colors"
@@ -191,6 +199,7 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 {...register('message', { required: t.messageRequired })}
                 id="message"
                 required
+                maxLength={siteFixture.contact.maxLengths.message}
                 aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 rows={5}
@@ -214,27 +223,37 @@ export default function Contact({ locale = 'es' }: ContactProps) {
               {status === 'loading' ? t.sending : status === 'success' ? t.sent : t.send}
             </button>
 
-            {status === 'error' && (
-              <motion.div
-                initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
-                className="p-3 bg-red-500/20 border border-red-500 rounded-lg text-red-500 text-sm"
-              >
-                {errorMessage}
-              </motion.div>
-            )}
+            <div aria-live="polite" aria-atomic="true">
+              {status === 'error' && (
+                <motion.div
+                  role="alert"
+                  initial={{
+                    opacity: prefersReducedMotion ? 1 : 0,
+                    y: prefersReducedMotion ? 0 : 6,
+                  }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+                  className="p-3 bg-red-500/20 border border-red-500 rounded-lg text-red-500 text-sm"
+                >
+                  {errorMessage}
+                </motion.div>
+              )}
 
-            {status === 'success' && (
-              <motion.div
-                initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
-                className="p-3 bg-green-500/20 border border-green-500 rounded-lg text-green-500 text-sm"
-              >
-                {t.success}
-              </motion.div>
-            )}
+              {status === 'success' && (
+                <motion.div
+                  role="status"
+                  initial={{
+                    opacity: prefersReducedMotion ? 1 : 0,
+                    y: prefersReducedMotion ? 0 : 6,
+                  }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+                  className="p-3 bg-green-500/20 border border-green-500 rounded-lg text-green-500 text-sm"
+                >
+                  {t.success}
+                </motion.div>
+              )}
+            </div>
           </form>
 
           <div className="mt-8 pt-6 border-t border-border">
@@ -244,7 +263,7 @@ export default function Contact({ locale = 'es' }: ContactProps) {
                 : 'Prefer to schedule directly?'}
             </p>
             <a
-              href="https://cal.com/matias-gomez-ugzqgi"
+              href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="flex items-center justify-center gap-2 w-full px-4 py-3 border border-accent-cyan/40 text-accent-cyan rounded-lg hover:bg-accent-cyan/10 transition-colors font-medium text-sm"

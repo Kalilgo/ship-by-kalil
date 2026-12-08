@@ -6,7 +6,7 @@
 export const siteFixture = {
   brand: {
     name: 'kalil.dev',
-    defaultSiteUrl: 'https://kalil.dev',
+    defaultSiteUrl: 'https://ship-by-kalil.vercel.app',
   },
 
   locales: ['es', 'en'] as const,

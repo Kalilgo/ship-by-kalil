@@ -206,7 +206,9 @@ function ProjectPreview({
                 src={previewImage}
                 alt=""
                 className={`block h-auto w-full ${
-                  !embedded ? 'transition-transform duration-500 ease-out group-hover/preview:scale-[1.03]' : ''
+                  !embedded
+                    ? 'transition-transform duration-500 ease-out group-hover/preview:scale-[1.03]'
+                    : ''
                 } ${
                   variant === 'modal'
                     ? 'max-h-[min(52vh,520px)] object-cover object-top sm:max-h-[56vh]'
@@ -475,11 +477,7 @@ function FlipCardBody({
           )}
         </AnimatePresence>
       </div>
-      {cardActionFooter(
-        showBack ? 'less' : 'more',
-        () => setShowBack((prev) => !prev),
-        showBack
-      )}
+      {cardActionFooter(showBack ? 'less' : 'more', () => setShowBack((prev) => !prev), showBack)}
     </div>
   );
 }
@@ -1028,7 +1026,11 @@ export default function Projects() {
                           tags={maximizedProject.tags}
                           previewImage={maximizedProject.previewImage}
                           modalDescription={`${maximizedProject.description}\n\n${pw.cardDelivered}: ${maximizedProject.whatWasDone}`}
-                          windowLabels={{ close: pw.close, minimize: pw.minimize, maximize: pw.maximize }}
+                          windowLabels={{
+                            close: pw.close,
+                            minimize: pw.minimize,
+                            maximize: pw.maximize,
+                          }}
                           hideWindowControls
                           openPreviewLabel={pw.openPreview}
                         />
@@ -1119,7 +1121,9 @@ export default function Projects() {
                         <WindowTrafficLights
                           labels={{ close: pw.close, minimize: pw.minimize, maximize: pw.maximize }}
                           onClose={() => setWindow(maximizedProject.id, 'open')}
-                          onMinimize={() => { void handleMinimize(maximizedProject.id); }}
+                          onMinimize={() => {
+                            void handleMinimize(maximizedProject.id);
+                          }}
                           hideMaximize
                         />
                       </div>
@@ -1133,7 +1137,11 @@ export default function Projects() {
                           tags={maximizedProject.tags}
                           previewImage={maximizedProject.previewImage}
                           modalDescription={`${maximizedProject.description}\n\n${pw.cardDelivered}: ${maximizedProject.whatWasDone}`}
-                          windowLabels={{ close: pw.close, minimize: pw.minimize, maximize: pw.maximize }}
+                          windowLabels={{
+                            close: pw.close,
+                            minimize: pw.minimize,
+                            maximize: pw.maximize,
+                          }}
                           hideWindowControls
                           openPreviewLabel={pw.openPreview}
                         />

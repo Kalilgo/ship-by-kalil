@@ -8,6 +8,7 @@
  */
 
 import type { Locale } from '../i18n';
+import { WHATSAPP_DIGITS } from '../data/social';
 
 /** Expuesto en window por WhatsAppButton tras montar FloatingWhatsApp. */
 export const PORTFOLIO_WHATSAPP_OPEN_KEY = '__portfolioOpenFloatingWhatsApp';
@@ -23,9 +24,6 @@ export function attachPortfolioWhatsAppOpener(opener: () => void): () => void {
     delete windowBag()[PORTFOLIO_WHATSAPP_OPEN_KEY];
   };
 }
-
-/** Mismo número que en WhatsAppButton.tsx (solo dígitos para la API). */
-const PHONE_DIGITS = '5401161375359';
 
 const DEFAULT_MESSAGES: Record<Locale, string> = {
   es: '¡Hola! Soy Matías, desarrollador web. Si estás buscando sumar alguien a tu equipo o tenés un proyecto, escribime y lo charlamos 🚀',
@@ -54,7 +52,7 @@ function clickLauncher(el: HTMLElement): void {
 function openWhatsAppApiFallback(): void {
   const locale = getLocaleQuick();
   const text = encodeURIComponent(DEFAULT_MESSAGES[locale]);
-  const url = `https://api.whatsapp.com/send?phone=${PHONE_DIGITS}&text=${text}`;
+  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}&text=${text}`;
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 

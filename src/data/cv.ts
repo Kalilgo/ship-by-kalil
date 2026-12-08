@@ -1,3 +1,5 @@
+import { PORTFOLIO_SOCIAL } from './social';
+
 export interface CvExperience {
   period: string;
   role: string;
@@ -67,7 +69,7 @@ export const cvByLocale: Record<'es' | 'en', CvContent> = {
     email: 'gomezukalil@gmail.com',
     portfolioUrl: 'https://ship-by-kalil.vercel.app/',
     githubUrl: 'https://github.com/Kalilgo',
-    linkedinUrl: 'https://www.linkedin.com/in/matias-kalil-gomez/',
+    linkedinUrl: PORTFOLIO_SOCIAL.linkedin,
     profile: `Desarrollador Web Full Stack enfocado en aplicaciones para los sectores financiero e inmobiliario. Especializado en React, Astro, TypeScript, .NET Core y AWS. Experiencia en desarrollo de funcionalidades, migraciones de infraestructura y despliegue en producción. Orientado a soluciones escalables, rendimiento y trabajo en equipo bajo metodologías ágiles.`,
     experience: [
       {
@@ -164,7 +166,7 @@ export const cvByLocale: Record<'es' | 'en', CvContent> = {
     email: 'gomezukalil@gmail.com',
     portfolioUrl: 'https://ship-by-kalil.vercel.app/',
     githubUrl: 'https://github.com/Kalilgo',
-    linkedinUrl: 'https://www.linkedin.com/in/matias-kalil-gomez/',
+    linkedinUrl: PORTFOLIO_SOCIAL.linkedin,
     profile: `Full Stack Web Developer focused on applications for the financial and real estate sectors. Specialized in React, Astro, TypeScript, .NET Core and AWS. Experienced in feature development, infrastructure migrations and production deployments. Focused on scalable solutions, performance and teamwork under agile methodologies.`,
     experience: [
       {
