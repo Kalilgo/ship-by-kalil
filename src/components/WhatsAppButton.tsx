@@ -1,7 +1,7 @@
 'use client';
 
 import { createPortal } from 'react-dom';
-import { useEffect, useLayoutEffect, useState, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import type { FloatingWhatsAppProps } from 'react-floating-whatsapp';
 
 import { getLocaleFromUrl } from '../i18n';
@@ -10,6 +10,35 @@ import { WHATSAPP_DIGITS } from '../data/social';
 import { attachPortfolioWhatsAppOpener } from '../lib/openFloatingWhatsApp';
 
 import './WhatsAppButton.css';
+
+/*
+ * react-floating-whatsapp inyecta su CSS como un <style> en <head> en runtime
+ * (no forma parte del HTML del servidor). El ClientRouter de Astro reemplaza el
+ * <head> en cada navegación y elimina ese <style> porque no existe en el nuevo
+ * documento → el widget pierde posición/estilos ("se abre en cualquier lado").
+ * Guardamos la referencia para re-insertarla después de cada swap.
+ */
+const WA_STYLE_MARKER = 'floatingWhatsapp';
+let waStyleEl: HTMLStyleElement | null = null;
+
+function findWaStyle(): HTMLStyleElement | null {
+  if (typeof document === 'undefined') return null;
+  for (const el of Array.from(document.head.querySelectorAll('style'))) {
+    if (el.textContent?.includes(WA_STYLE_MARKER)) return el;
+  }
+  return null;
+}
+
+function captureWaStyle(): void {
+  waStyleEl = findWaStyle();
+}
+
+function restoreWaStyle(): void {
+  if (typeof document === 'undefined') return;
+  if (findWaStyle()) return;
+  const el = waStyleEl ?? findWaStyle();
+  if (el) document.head.appendChild(el);
+}
 
 const translations = {
   es: {
@@ -31,6 +60,7 @@ export default function WhatsAppButton() {
     typeof window !== 'undefined' ? getLocaleFromUrl(window.location.pathname) : 'es'
   );
   const [portalEl, setPortalEl] = useState<HTMLElement | null>(null);
+  const portalElRef = useRef<HTMLElement | null>(null);
   const [FloatingWidget, setFloatingWidget] = useState<ComponentType<FloatingWhatsAppProps> | null>(
     null
   );
@@ -38,7 +68,9 @@ export default function WhatsAppButton() {
   useEffect(() => {
     let cancelled = false;
     import('react-floating-whatsapp').then((mod) => {
-      if (!cancelled) setFloatingWidget(() => mod.FloatingWhatsApp);
+      if (cancelled) return;
+      captureWaStyle();
+      setFloatingWidget(() => mod.FloatingWhatsApp);
     });
     return () => {
       cancelled = true;
@@ -49,15 +81,41 @@ export default function WhatsAppButton() {
     const el = document.createElement('div');
     el.setAttribute('data-portfolio-whatsapp-root', '');
     document.body.appendChild(el);
+    portalElRef.current = el;
     setPortalEl(el);
     return () => {
       el.remove();
+      portalElRef.current = null;
     };
   }, []);
 
   useEffect(() => {
     setLocale(getLocaleFromUrl(window.location.pathname));
   }, []);
+
+  /* ClientRouter reemplaza <body>/<head>: re-montamos portal + CSS tras cada swap. */
+  useEffect(() => {
+    if (!portalEl) return;
+
+    const sync = () => {
+      restoreWaStyle();
+      const el = portalElRef.current;
+      if (el && !document.body.contains(el)) document.body.appendChild(el);
+    };
+
+    const onPageLoad = () => {
+      sync();
+      setLocale(getLocaleFromUrl(window.location.pathname));
+    };
+
+    sync();
+    document.addEventListener('astro:after-swap', sync);
+    document.addEventListener('astro:page-load', onPageLoad);
+    return () => {
+      document.removeEventListener('astro:after-swap', sync);
+      document.removeEventListener('astro:page-load', onPageLoad);
+    };
+  }, [portalEl]);
 
   useEffect(() => {
     return attachPortfolioWhatsAppOpener(() => {
