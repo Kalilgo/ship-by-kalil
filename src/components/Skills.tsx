@@ -10,10 +10,7 @@ interface SkillsProps {
   locale?: 'es' | 'en';
 }
 
-const categoryStyle: Record<
-  string,
-  { icon: string; ring: string; chip: string; glow: string }
-> = {
+const categoryStyle: Record<string, { icon: string; ring: string; chip: string; glow: string }> = {
   frontend: {
     icon: '⚡',
     ring: 'border-accent-cyan/30 hover:border-accent-cyan/60',
@@ -58,9 +55,7 @@ export default function Skills({ locale = 'es' }: SkillsProps) {
             {t.skillsSection.title}
             <span className="text-accent-cyan">{t.skillsSection.titleHighlight}</span>
           </h2>
-          <p className="text-text-secondary text-sm md:text-base">
-            {t.skillsSection.subtitle}
-          </p>
+          <p className="text-text-secondary text-sm md:text-base">{t.skillsSection.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
@@ -128,9 +123,7 @@ export default function Skills({ locale = 'es' }: SkillsProps) {
           })}
         </div>
 
-        <p className="mt-6 text-xs text-text-muted">
-          {t.skillsSection.note}
-        </p>
+        <p className="mt-6 text-xs text-text-muted">{t.skillsSection.note}</p>
       </div>
     </section>
   );

@@ -58,7 +58,10 @@ export const skills: SkillCategory[] = [
     },
     skills: [
       { name: 'SQL Server', detail: { es: 'Entornos enterprise', en: 'Enterprise environments' } },
-      { name: 'PostgreSQL', detail: { es: 'Relacional open source', en: 'Open-source relational' } },
+      {
+        name: 'PostgreSQL',
+        detail: { es: 'Relacional open source', en: 'Open-source relational' },
+      },
     ],
   },
   {
